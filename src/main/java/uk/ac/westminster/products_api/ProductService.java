@@ -1,7 +1,11 @@
 package uk.ac.westminster.products_api;
+import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.ArrayList;
 
+
+@Service
 public class ProductService {
 
     private List<Product> products = new ArrayList<>();
@@ -15,5 +19,9 @@ public class ProductService {
         product.setId(nextId++);
         products.add(product);
         return product;
+    }
+
+    public void deleteProduct(Long id){
+        products.removeIf(p -> p.getId().equals(id));
     }
 }
